@@ -14,14 +14,15 @@ Group:		Libraries
 Source0:	https://gitlab.gnome.org/pwithnall/libglib-testing/-/archive/%{version}/%{name}-%{version}.tar.bz2
 # Source0-md5:	c2e1304c950048e49368da3ba5477ed6
 URL:		https://gitlab.gnome.org/pwithnall/libglib-testing
+BuildRequires:	gcc >= 6:4.7
 # dbus-queue.c uses g_autofd (glib 2.76); meson.build still declares 2.44
 BuildRequires:	glib2-devel >= 1:2.76
 BuildRequires:	gtk-doc
-BuildRequires:	meson >= 0.45.0
+BuildRequires:	meson >= 0.54.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
 BuildRequires:	rpmbuild(macros) >= 2.042
-Requires:	glib2 >= 1:2.44
+Requires:	glib2%{?_isa} >= 1:2.44
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -40,8 +41,8 @@ mają być napisane wewnętrzne testy jednostkowe.
 Summary:	Header files for glib-testing library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki glib-testing
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.44
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.44
 
 %description devel
 Header files for glib-testing library.
@@ -53,7 +54,7 @@ Pliki nagłówkowe biblioteki glib-testing.
 Summary:	Static glib-testing library
 Summary(pl.UTF-8):	Statyczna biblioteka glib-testing
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static glib-testing library.
@@ -100,12 +101,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc NEWS README
-%attr(755,root,root) %{_libdir}/libglib-testing-0.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libglib-testing-0.so.0
+%{_libdir}/libglib-testing-0.so.*.*.*
+%ghost %{_libdir}/libglib-testing-0.so.0
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libglib-testing-0.so
+%{_libdir}/libglib-testing-0.so
 %{_includedir}/glib-testing-0
 %{_pkgconfigdir}/glib-testing-0.pc
 
